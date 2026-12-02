@@ -2,7 +2,9 @@ import hotelIllustration from "../assets/Img/hotel.png";
 import couplePhoto from "../assets/Img/IMG_7.jpg.jpeg";
 import fondo from "../assets/Img/fondo_1.png";
 
-function PhotoSection1() {
+function PhotoSection1({ lang }) {
+  const isEnglish = lang === "en";
+
   return (
     <section
       className="grid h-svh min-h-160 grid-rows-[1fr_1fr] overflow-hidden"
@@ -12,7 +14,11 @@ function PhotoSection1() {
         <img
           className="absolute inset-0 size-full scale-[1.12] object-cover object-[center_62%]"
           src={couplePhoto}
-          alt="Arantxa y Samuel juntos hojeando una revista con su historia"
+          alt={
+            isEnglish
+              ? "Arantxa and Samuel together browsing a magazine with their story"
+              : "Arantxa y Samuel juntos hojeando una revista con su historia"
+          }
           draggable="false"
         />
       </div>
@@ -38,19 +44,19 @@ function PhotoSection1() {
 
         <div className="relative z-10 flex min-h-0 flex-col items-center text-center text-[clamp(1rem,3.4vw,1.75rem)] font-wedding-body leading-[1.35] tracking-[0.06em] font-bold uppercase">
           <h2 className="sr-only" id="celebration-details-title">
-            Detalles de la celebración
+            {isEnglish ? "Celebration details" : "Detalles de la celebración"}
           </h2>
           <p className="m-0">
-            Fecha: 19 de diciembre 2026
+            {isEnglish ? "Date: December 19, 2026" : "Fecha: 19 de diciembre 2026"}
             <br />
-            Hora: 4:00 PM
+            {isEnglish ? "Time: 4:00 PM" : "Hora: 4:00 PM"}
           </p>
           <p className="mt-[clamp(0.65rem,2vh,1.25rem)] mb-0 max-w-[70ch]">
-            Lugar: Hotel Hyatt Regency Panamá
+            {isEnglish ? "Venue: Hotel Hyatt Regency Panama" : "Lugar: Hotel Hyatt Regency Panamá"}
             <br />
-            CEREMONIA: Terraza / Piso M 
+            {isEnglish ? "CEREMONY: Terrace / Floor M" : "CEREMONIA: Terraza / Piso M"}
             <br />
-            RECEPCIÓN: Torre 2 / Piso RT
+            {isEnglish ? "RECEPTION: Tower 2 / Floor RT" : "RECEPCIÓN: Torre 2 / Piso RT"}
           </p>
         </div>
       </div>

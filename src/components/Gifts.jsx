@@ -1,6 +1,8 @@
 import backgroundImage from "../assets/Img/fondo_1.png";
 
-function Gifts() {
+function Gifts({ lang }) {
+  const isEnglish = lang === "en";
+
   return (
     <section
       className="relative isolate grid min-h-[240px] place-items-center overflow-hidden bg-wedding-paper px-5 py-12 text-wedding-separator-wine"
@@ -19,12 +21,12 @@ function Gifts() {
       <div className="relative z-10 flex w-full max-w-250 flex-col items-center gap-8 text-center">
         <h2
           className="m-0 leading-[1.1] font-normal text-wedding-separator-wine"
-          id="dress-code-title"
+          id="gift-title"
         >
-          Muestra de Cariño
+          {isEnglish ? "A Token of Love" : "Muestra de Cariño"}
         </h2>
         <div className="font-wedding-body leading-[1.45]">
-          <p className="m-0">Lluvia de sobres</p>
+          <p className="m-0">{isEnglish ? "Envelope shower" : "Lluvia de sobres"}</p>
           <p className="m-0">
             <span className="font-bold">Yappy:</span> <br />
             6676-6109
@@ -32,8 +34,8 @@ function Gifts() {
           <p className="mb-8">
             <span className="font-bold">ACH:</span> <br /> Samuel y Arantxa{" "}
             <br />
-            Banco general <br />
-            Cuenta de ahorros
+            {isEnglish ? "Banco General" : "Banco general"} <br />
+            {isEnglish ? "Savings account" : "Cuenta de ahorros"}
             <br />
             04-01-98-356275-3
           </p>

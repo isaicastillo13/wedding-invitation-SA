@@ -18,6 +18,9 @@ import { consultarInvitacion } from "./services/invitacionesApi";
 const invitationToken = new URLSearchParams(window.location.search).get(
   "token",
 );
+const invitationLangParam = new URLSearchParams(window.location.search).get(
+  "lang",
+);
 
 function App() {
   const [envelopeState, setEnvelopeState] = useState("closed");
@@ -27,12 +30,14 @@ function App() {
   );
   const [invitationLoadError, setInvitationLoadError] = useState("");
   const musicRef = useRef(null);
+  const language = invitationLangParam === "en" ? "en" : "es";
+  const isEnglish = language === "en";
 
   useEffect(() => {
     if (!invitationToken) return;
 
     let isCurrent = true;
-    consultarInvitacion(invitationToken)
+    consultarInvitacion(invitationToken, language)
       .then((invitation) => {
         if (!isCurrent) return;
         setGuestInvitation(invitation);
@@ -47,7 +52,7 @@ function App() {
     return () => {
       isCurrent = false;
     };
-  }, []);
+  }, [language]);
 
   const openEnvelope = () => {
     if (envelopeState !== "closed") return;
@@ -56,7 +61,9 @@ function App() {
     if (music) {
       void music.play().catch((error) => {
         console.error(
-          "No se pudo reproducir la música de la invitación.",
+          isEnglish
+            ? "Could not play the invitation music."
+            : "No se pudo reproducir la música de la invitación.",
           error,
         );
       });
@@ -77,9 +84,11 @@ function App() {
   };
 
   const stateLabel = {
-    closed: "Sobre cerrado. Pulsa para abrir la invitación.",
-    opening: "Abriendo la invitación.",
-    open: "Invitación abierta.",
+    closed: isEnglish
+      ? "Envelope closed. Tap to open the invitation."
+      : "Sobre cerrado. Pulsa para abrir la invitación.",
+    opening: isEnglish ? "Opening invitation." : "Abriendo la invitación.",
+    open: isEnglish ? "Invitation open." : "Invitación abierta.",
   }[envelopeState];
   const isOpening = envelopeState !== "closed";
 
@@ -104,17 +113,19 @@ function App() {
               aria-hidden={envelopeState !== "open"}
             >
               <p className="m-0 leading-[1.5] font-semibold tracking-[0.15em] text-wedding-label uppercase">
-                NOS CASAMOS
+                {isEnglish ? "WE'RE GETTING MARRIED" : "NOS CASAMOS"}
               </p>
               <p className="my-[0.2em] font-serif leading-[1.1]">
                 Arantxa{" "}
                 <span className="text-wedding-accent italic">&amp;</span> Samuel
               </p>
               <p className="mt-[0.22em] mb-0 font-serif">
-                Sábado, 19 de Dic · 2026
+                {isEnglish
+                  ? "Saturday, Dec 19 · 2026"
+                  : "Sábado, 19 de Dic · 2026"}
               </p>
               <p className="mt-[0.22em] mb-0 font-serif italic">
-                Ciudad · Panamá
+                {isEnglish ? "City · Panama" : "Ciudad · Panamá"}
               </p>
             </div>
 
@@ -156,14 +167,22 @@ function App() {
               type="button"
               onClick={openEnvelope}
               disabled={envelopeState !== "closed"}
-              aria-label="Abrir el sobre y descubrir la invitación de boda de S · A"
+              aria-label={
+                isEnglish
+                  ? "Open the envelope and discover S · A's wedding invitation"
+                  : "Abrir el sobre y descubrir la invitación de boda de S · A"
+              }
               aria-controls="wedding-invitation"
               aria-expanded={envelopeState === "open"}
             />
           </div>
 
           <p className="mt-[clamp(14px,2.5vh,22px)] mb-0 min-h-[1.5em] font-serif italic text-wedding-hint [text-shadow:0_1px_10px_var(--color-wedding-glow-strong)]">
-            {envelopeState === "closed" ? "Toca para abrir" : stateLabel}
+            {envelopeState === "closed"
+              ? isEnglish
+                ? "Tap to open"
+                : "Toca para abrir"
+              : stateLabel}
           </p>
           <p className="sr-only" role="status" aria-live="polite">
             {stateLabel}
@@ -171,24 +190,25 @@ function App() {
         </div>
       </section>
 
-      <InvitationHero visible={envelopeState === "open"} />
-      {envelopeState === "open" && <LoveMessageSection />}
-      {envelopeState === "open" && <PhotoSection1 />}
-      {envelopeState === "open" && <DressCode />}
+      <InvitationHero visible={envelopeState === "open"} lang={language} />
+      {envelopeState === "open" && <LoveMessageSection lang={language} />}
+      {envelopeState === "open" && <PhotoSection1 lang={language} />}
+      {envelopeState === "open" && <DressCode lang={language} />}
       {envelopeState === "open" && (
-        <SeatsSection invitation={guestInvitation} />
+        <SeatsSection invitation={guestInvitation} lang={language} />
       )}
       {envelopeState === "open" && (
         <ConfirmAttendance
           token={invitationToken}
           invitation={guestInvitation}
+          language={language}
           loadState={invitationLoadState}
           loadError={invitationLoadError}
           onInvitationUpdated={setGuestInvitation}
         />
       )}
-      {envelopeState === "open" && <Gift />}
-      {envelopeState === "open" && <PhotoSection2 />}
+      {envelopeState === "open" && <Gift lang={language} />}
+      {envelopeState === "open" && <PhotoSection2 lang={language} />}
     </main>
   );
 }

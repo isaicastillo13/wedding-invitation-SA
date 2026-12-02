@@ -2,7 +2,9 @@ import DressCodeIllustration from "../assets/Img/dressCode.png";
 import couplePhoto from "../assets/Img/IMG_2.JPG.jpeg";
 import backgroundImage from "../assets/Img/fondo_1.png";
 
-function DressCode() {
+function DressCode({ lang }) {
+  const isEnglish = lang === "en";
+
   return (
     <>
       <section
@@ -24,22 +26,22 @@ function DressCode() {
             className="m-0 leading-[1.1] font-normal text-wedding-separator-wine"
             id="dress-code-title"
           >
-            Código de vestimenta
+            {isEnglish ? "Dress code" : "Código de vestimenta"}
           </h2>
           <p className="mt-[clamp(0.75rem,2.5vh,1.5rem)] mb-0 font-wedding-body leading-tight">
-            Formal, elegante
+            {isEnglish ? "Formal, elegant" : "Formal, elegante"}
           </p>
         </header>
 
         <div className="relative z-10 mx-auto grid w-full max-w-295 grid-cols-[1fr_minmax(180px,0.85fr)_1fr] items-center gap-x-[clamp(0.75rem,3vw,2.5rem)] px-[clamp(1rem,3vw,3rem)] max-[640px]:grid-cols-2 max-[640px]:grid-rows-[auto_auto] max-[640px]:gap-x-3 max-[640px]:gap-y-0 max-[640px]:px-4">
           <div className="text-center max-[640px]:row-start-2">
             <p className="m-0 leading-tight font-medium text-2xl">
-              Hombres
+              {isEnglish ? "Men" : "Hombres"}
             </p>
             <p className="mt-3 mb-0 font-wedding-body leading-[1.4] ">
-              Traje y corbata
+              {isEnglish ? "Suit and tie" : "Traje y corbata"}
               <br />
-              No usar gatito
+              {isEnglish ? "Do not wear a bow tie" : "No usar gatito"}
             </p>
           </div>
 
@@ -52,12 +54,14 @@ function DressCode() {
 
           <div className="max-[640px]:row-start-2 text-center">
             <p className="m-0 leading-tight font-medium text-2xl">
-              Mujeres
+              {isEnglish ? "Women" : "Mujeres"}
             </p>
             <p className="mt-3 mb-0 font-wedding-body leading-[1.4]">
-              Vestido largo
+              {isEnglish ? "Long dress" : "Vestido largo"}
               <br />
-              No usar color blanco o rojo
+              {isEnglish
+                ? "Do not wear white or red"
+                : "No usar color blanco o rojo"}
             </p>
           </div>
         </div>
@@ -65,12 +69,16 @@ function DressCode() {
 
       <section
         className="relative min-h-[45svh] overflow-hidden bg-wedding-hero-background"
-        aria-label="Fotografía de la pareja"
+        aria-label={isEnglish ? "Couple photograph" : "Fotografía de la pareja"}
       >
         <img
           className="absolute inset-0 size-full object-cover object-[right_80%]"
           src={couplePhoto}
-          alt="Arantxa y Samuel compartiendo un momento juntos"
+          alt={
+            isEnglish
+              ? "Arantxa and Samuel sharing a moment together"
+              : "Arantxa y Samuel compartiendo un momento juntos"
+          }
           draggable="false"
           loading="lazy"
         />

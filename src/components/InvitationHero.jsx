@@ -1,7 +1,9 @@
 import couplePhoto from "../assets/Img/IMG_3.JPG.jpeg";
 import "./InvitationHero.css";
 
-function InvitationHero({ visible }) {
+function InvitationHero({ visible, lang }) {
+  const isEnglish = lang === "en";
+
   return (
     <section
       className={`invitation-hero absolute inset-x-0 top-0 z-20 isolate grid h-svh min-h-svh place-items-center overflow-hidden bg-wedding-hero-background text-wedding-white opacity-0 invisible pointer-events-none ${visible ? "invitation-hero-visible visible opacity-100 pointer-events-auto" : ""}`}
@@ -12,7 +14,11 @@ function InvitationHero({ visible }) {
       <img
         className="absolute inset-0 -z-10 size-full object-cover object-[center_38%] max-[600px]:object-[54%_40%]"
         src={couplePhoto}
-        alt="Pareja de novios compartiendo un momento juntos en una escalera"
+        alt={
+          isEnglish
+            ? "Bride and groom sharing a moment together on a staircase"
+            : "Pareja de novios compartiendo un momento juntos en una escalera"
+        }
         draggable="false"
       />
       <div
@@ -30,7 +36,7 @@ function InvitationHero({ visible }) {
         </h1>
       </div>
       <p className="absolute bottom-[clamp(38px,9vh,82px)] left-1/2 m-0 -translate-x-1/2 px-[1.15em] py-[0.55em] font-wedding-body leading-[1.35] text-wedding-white">
-        ¡Nos casamos!
+        {isEnglish ? "We're getting married!" : "¡Nos casamos!"}
       </p>
     </section>
   );
